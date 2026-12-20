@@ -7,8 +7,12 @@ import {
   Param,
   Query,
 } from '@nestjs/common';
+
 import { CommunitiesService } from './communities.service.js';
-import type { Community } from './community.type.js';
+import { Community } from './community.schema.js';
+import { CreateCommunityDto } from './create-community.dto.js';
+import { JoinCommunityDto } from './join-community.dto.js';
+import { Membership } from './membership.schema.js';
 
 @Controller('communities')
 export class CommunitiesController {
@@ -17,24 +21,34 @@ export class CommunitiesController {
   ) {}
 
   @Get()
-  findAll(@Query('search') search?: string): Community[] {
+  async findAll(
+    @Query('search') search?: string,
+  ): Promise<Community[]> {
     return this.communitiesService.findAll(search);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string): Community {
+  async findOne(
+    @Param('id') id: string,
+  ): Promise<Community> {
     return this.communitiesService.findOne(id);
   }
 
   @Post()
-  create(
-    @Body()
-    body: {
-      name: string;
-      description: string;
-      type: string;
-    },
-  ): Community {
-    return this.communitiesService.create(body);
+  async create(
+    @Body() createCommunityDto: CreateCommunityDto,
+  ): Promise<Community> {
+    return this.communitiesService.create(createCommunityDto);
+  }
+
+  @Post(':id/members')
+  async joinCommunity(
+    @Param('id') communityId: string,
+    @Body() joinCommunityDto: JoinCommunityDto,
+  ): Promise<Membership> {
+    return this.communitiesService.joinCommunity(
+      communityId,
+      joinCommunityDto.userId,
+    );
   }
 }
