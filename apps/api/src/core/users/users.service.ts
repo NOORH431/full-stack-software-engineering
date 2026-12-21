@@ -19,12 +19,9 @@ export class UsersService {
 
   async create(createUserDto: CreateUserDto): Promise<User> {
     const user = new this.userModel({
-      name: createUserDto.name,
+      displayName: createUserDto.displayName,
       email: createUserDto.email,
-      profile: {
-        bio: createUserDto.bio,
-        skills: createUserDto.skills ?? [],
-      },
+      profile: createUserDto.profile ?? {},
     });
 
     try {
@@ -48,7 +45,7 @@ export class UsersService {
       throw new BadRequestException('Invalid user ID');
     }
 
-    const user = await this.userModel.findById(id);
+    const user = await this.userModel.findById(id).exec();
 
     if (!user) {
       throw new NotFoundException('User not found');

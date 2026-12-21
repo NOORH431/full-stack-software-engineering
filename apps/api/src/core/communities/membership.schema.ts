@@ -21,7 +21,7 @@ export class Membership {
 
   @Prop({
     required: true,
-    enum: ['admin', 'member'],
+    enum: ['member', 'moderator', 'admin'],
     default: 'member',
   })
   role: string;

@@ -1,4 +1,3 @@
-
 import {
   Controller,
   Get,
@@ -13,6 +12,7 @@ import { Community } from './community.schema.js';
 import { CreateCommunityDto } from './create-community.dto.js';
 import { JoinCommunityDto } from './join-community.dto.js';
 import { Membership } from './membership.schema.js';
+import { ParseObjectIdPipe } from './parse-object-id.pipe.js';
 
 @Controller('communities')
 export class CommunitiesController {
@@ -23,27 +23,27 @@ export class CommunitiesController {
   @Get()
   async findAll(
     @Query('search') search?: string,
-  ): Promise<Community[]> {
+  ) {
     return this.communitiesService.findAll(search);
   }
 
   @Get(':id')
   async findOne(
-    @Param('id') id: string,
-  ): Promise<Community> {
+    @Param('id', ParseObjectIdPipe) id: string,
+  ) {
     return this.communitiesService.findOne(id);
   }
 
   @Post()
   async create(
     @Body() createCommunityDto: CreateCommunityDto,
-  ): Promise<Community> {
+  ) {
     return this.communitiesService.create(createCommunityDto);
   }
 
   @Post(':id/members')
   async joinCommunity(
-    @Param('id') communityId: string,
+    @Param('id', ParseObjectIdPipe) communityId: string,
     @Body() joinCommunityDto: JoinCommunityDto,
   ): Promise<Membership> {
     return this.communitiesService.joinCommunity(

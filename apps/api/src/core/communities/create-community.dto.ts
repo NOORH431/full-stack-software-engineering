@@ -1,9 +1,10 @@
 
 import {
   IsIn,
+  IsMongoId,
+  IsOptional,
   IsString,
   Length,
-  IsMongoId,
 } from 'class-validator';
 
 export class CreateCommunityDto {
@@ -11,14 +12,15 @@ export class CreateCommunityDto {
   @Length(3, 100)
   name: string;
 
+  @IsOptional()
   @IsString()
-  @Length(10, 500)
-  description: string;
+  @Length(0, 500)
+  description?: string;
 
   @IsString()
-  @IsIn(['education', 'technology', 'business', 'social'])
+  @IsIn(['estate', 'school', 'cooperative', 'other'])
   type: string;
 
   @IsMongoId()
-  userId: string;
+  createdBy: string;
 }
